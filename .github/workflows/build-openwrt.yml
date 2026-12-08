@@ -11,6 +11,7 @@ on:
 env:
   REPO_URL: ${{ vars.REPO_URL }}
   REPO_BRANCH: ${{ vars.REPO_BRANCH }}
+  PATCH_FILE: ${{ vars.PATCH_FILE }}
   FEEDS_CONF: feeds.conf.default
   CONFIG_FILE: .config
   DIY_SH: diy.sh
@@ -52,7 +53,7 @@ jobs:
     - name: Apply C312B device patch
       run: |
         cd openwrt
-        PATCH="$GITHUB_WORKSPACE/Support-C312B-OpenWrt-Master.patch"
+        PATCH="$GITHUB_WORKSPACE/$PATCH_FILE"
         [ -f "$PATCH" ] || { echo "ERROR: $PATCH not found"; exit 1; }
         if git apply --check "$PATCH"; then
           git apply "$PATCH"
